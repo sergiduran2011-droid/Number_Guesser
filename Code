@@ -1,0 +1,82 @@
+import random
+
+print("¡Bienvenido al juego de adivinar el número! \n")
+victorias = 0
+derrotas = 0
+partida = 1
+while True:  
+    print(f"\nPartida {partida}")
+    print("Elige la dificultad (Cada una suma la dificultad):")
+    print("1 - Fácil (1 al 10)")
+    print("2 - Normal (1 al 20)")
+    print("3 - Difícil (1 al 50)")
+    
+    dificultad = int(input("Elige una opción (1/2/3): "))
+    
+    if dificultad == 1:
+        maximo = 10
+        print("\nModo Fácil seleccionado → Adivina entre 1 y 10")
+    elif dificultad == 2:
+        maximo = 20
+        print("\nModo Normal seleccionado → Adivina entre 1 y 20")
+    elif dificultad == 3:
+        maximo = 50
+        print("\nModo Difícil seleccionado → Adivina entre 1 y 50")
+    else:
+        print("\nOpción no válida → Se usará modo Normal")
+        maximo = 20
+
+    numero_secreto = random.randint(1, maximo)
+    intentos = 0
+    max_intentos = 5
+
+    print(f"\nTienes {max_intentos} intentos para adivinar el número.")
+
+    while True:
+        adivinanza = int(input("\nTu número: "))
+        intentos += 1
+        
+        if adivinanza == numero_secreto:
+            print(f"¡Ganaste! Lo adivinaste en {intentos} intentos")
+            victorias += dificultad
+            partida += 1
+            print(f"\nPuntos de victorias: {victorias} ")
+            print(f"\nPuntos de derrotas: {derrotas} ")
+            if intentos == 1:
+                print("\nWOW! A la PRIMERA")
+            elif intentos == 2:
+                print("\nMuy bien hecho!")
+            elif intentos == 3:
+                print("\nGenial!")
+            else:
+                print("\nPor los pelos!")
+
+            break
+        elif adivinanza < numero_secreto:
+            print("Demasiado bajo ↑")
+        else:
+            print("Demasiado alto ↓")
+        
+        restantes = max_intentos - intentos
+        if restantes > 1:
+            print(f"Te quedan {restantes} intentos")
+        elif restantes == 1:
+            print("¡Último intento!")
+        
+        if intentos == max_intentos:
+            print(f"\nSe te acabaron los intentos")
+            derrotas += dificultad
+            partida += 1
+            print(f"El número secreto era: {numero_secreto}")
+            print(f"\n Puntos de derrotas: {derrotas} ")
+            print(f"\n Puntos de victorias: {victorias} ")
+
+            break
+
+    jugar_de_nuevo = input("\n¿Quieres jugar otra vez? (s/n): ").lower()
+    if jugar_de_nuevo != "s":
+        print(f"\n Puntos de victorias totales: {victorias}")
+        print(f"\n Puntos de derrotas totales: {derrotas}")
+
+        print("\n¡Gracias por jugar! Hasta la próxima!")
+        break
